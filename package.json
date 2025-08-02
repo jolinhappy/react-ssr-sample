@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "vite build && tsc",
+    "build:ssr": "vite build && tsc && node dist/scripts/ssg.js",
     "serve": "node dist/server.js"
   },
   "keywords": [],

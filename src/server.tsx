@@ -1,5 +1,5 @@
 import express from "express";
-import { readFileSync } from "fs";
+import fs, { readFileSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { renderToString } from "react-dom/server";
@@ -15,6 +15,13 @@ const distPath = path.resolve(__dirname, "../dist");
 const PORT = 3000;
 
 app.get("*", (req, res, next) => {
+  const requestedPath = req.url === "/" ? "/index.html" : `${req.url}.html`;
+  const staticFilePath = path.join(distPath, requestedPath);
+  // 如果預先產好的 SSG 頁面存在，就直接回傳
+  if (fs.existsSync(staticFilePath)) {
+    return res.sendFile(staticFilePath);
+  }
+
   const accept = req.headers.accept || "";
   if (!accept.includes("text/html")) {
     return next();
